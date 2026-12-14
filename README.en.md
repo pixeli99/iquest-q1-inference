@@ -21,6 +21,8 @@ One problem can take hundreds of tokens longer than its neighbor. Waiting for th
 - **Communication.** On supported NVLink systems the [reduction kernel](starter/multicast.py) alternates between two symmetric buffers and fuses the cross-rank sum with the residual and normalization.
 - **Integer answers.** The [policy](starter/policy.py) constrains the first reasoning token, adjusts narration logits and can try the integer grammar at block 60. The target scores every emitted token. See the [decoding rules](RUN.md#decoding) for the exact limits and fallback behavior.
 
+We tuned this policy for boxed integer answers. Long padded prompts can produce incorrect answers, and single- and dual-slot decoding can yield different results.
+
 ## Try the workload without weights
 
 Run from the repository root. The first command generates and fingerprints 710 original questions with the Python standard library. CPU tests also use PyTorch, Triton, tokenizers and safetensors.
@@ -59,7 +61,7 @@ We compared two initial word sets with continuous refill. All other inference co
 | Seven words | 490 / 710 | 710 / 710 | 608.22 ms |
 | Five words, as submitted | 509 / 710 | 710 / 710 | 557.01 ms |
 
-In these two development runs the five-word set solved 19 more questions and used 8.42% less time per pair. One group lost six correct answers. [Per-suite results and reproduction steps](benchmarks/README.md) explain the trade-off. These measurements do not predict blind accuracy. Long padded inputs can produce incorrect answers. Single- and dual-slot decoding can disagree. The policy is specific to boxed integer answers.
+The five-word version ran faster on all four suites, cutting mean time per pair by 8.42%. It solved 25 more problems across three suites and six fewer on `mixed-140`, a net gain of 19. [See the results by suite and reproduce the comparison.](benchmarks/README.md)
 
 ## License
 

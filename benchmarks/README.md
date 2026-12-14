@@ -71,6 +71,6 @@ RELATIONS = ("By", "Using", "Applying", "From", "According")
 | composed-180 | 86 / 180 | 95 / 180 | 722.16 | 689.42 |
 | **Combined** | **490 / 710** | **509 / 710** | **608.22** | **557.01** |
 
-Both runs returned 710 parseable integers. The five-word version used 8.42% less time per pair and gained 19 correct answers overall, with six fewer on the first group. The first token changes the subsequent reasoning path, including how long the model spends before reaching an answer. The measurements do not isolate kernel throughput.
+We ran each version once on eight H200 GPUs. Both returned 710 parseable integers. We chose the five-word set for the submission because it solved 19 more problems overall and cut mean time per pair by 8.42%.
 
-These are single development runs on eight H200 GPUs. We used the results to choose the policy. The public client reproduces the workload, request format and timing method. It is independent of the contest evaluator. Refill timing can change batch composition, floating-point results and generated tokens. Repeat runs and report variation when comparing new configurations.
+The largest time saving came on `mixed-140` (67.95 ms per pair), the only suite where accuracy fell. The largest gain in correct answers came on `composed-180`, from 86 to 95.

@@ -46,7 +46,7 @@
 | `Since`、`By`、`Because`、`As`、`From`、`Given`、`Using` | 490 / 710 | 608.22 ms |
 | `By`、`Using`、`Applying`、`From`、`According`（决赛版） | 509 / 710 | 557.01 ms |
 
-两版都输出了 710 个格式正确的整数答案。决赛版总计多答对 19 题，平均每两题耗时下降 8.42%，但在 `mixed-140` 上少答对了 6 题。这是两次开发集实测。首个 token 会改变后续推理的内容和长度，因此这组数据不能单独衡量 kernel 加速效果，也不能用来推算盲测准确率。[查看分组结果和计时方法](benchmarks/README.md)
+换成 5 个候选后，四组题都跑得更快，平均每两题耗时缩短了 8.42%。其中三组共多答对 25 题，`mixed-140` 少答对 6 题，合计多答对 19 题。[查看分组结果和计时方法](benchmarks/README.md)
 
 这套解码策略针对答案为 `\boxed{整数}` 的数学题。模型收到原始 prompt 后，我们对部分[叙述性 token](starter/narration.py) 施加固定的 logit bias，并在第 60 轮 verification 时尝试提前输出答案。触发条件、长度上限和回退逻辑见 [Decoding](RUN.md#decoding)。
 
